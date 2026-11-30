@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "jsn_menu"
+version = "0.1.0"
+displayName = "jsn-Menu"
+authors = "chigusa-jsn"
+description = '''
+タイトル画面に「サーバーに参加」ボタンを足す。押すだけで決めたサーバーに入れる。
+アドレスは config/jsn_menu-client.toml に書く。
+'''
+
+[[dependencies.jsn_menu]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.jsn_menu]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
