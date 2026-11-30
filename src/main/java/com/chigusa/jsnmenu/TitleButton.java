@@ -31,15 +31,39 @@ public final class TitleButton {
             addToList(name, address);
         }
 
-        int w = screen.width, top = screen.height / 4 + 48;
-        // 「シングルプレイ」から下のボタンを1段（24）下げる
+        int w = screen.width;
+        // 真ん中の列の大きいボタン（シングルプレイ〜Mod）を集めて、隠すものは隠す
+        java.util.List<AbstractWidget> column = new java.util.ArrayList<>();
         for (GuiEventListener l : event.getListenersList()) {
-            if (l instanceof AbstractWidget wd && wd.getY() >= top - 2) wd.setY(wd.getY() + 24);
+            if (!(l instanceof AbstractWidget wd) || wd.getWidth() != 200 || wd.getX() != w / 2 - 100) continue;
+            String key = key(wd);
+            boolean hide = (key.equals("menu.singleplayer") && JsnMenu.HIDE_SINGLE.get())
+                    || (key.equals("menu.multiplayer") && JsnMenu.HIDE_MULTI.get())
+                    || (key.equals("menu.online") && JsnMenu.HIDE_REALMS.get())
+                    || (key.equals("fml.menu.mods") && JsnMenu.HIDE_MODS.get());
+            if (hide) {
+                wd.visible = false;
+                wd.active = false;
+            }
+            column.add(wd);
         }
+        column.sort(java.util.Comparator.comparingInt(AbstractWidget::getY));
+        int top = column.isEmpty() ? screen.height / 4 + 48 : column.get(0).getY();
         Button join = Button.builder(Component.literal("▶ " + JsnMenu.BUTTON.get()), b -> connect(screen, name, address))
                 .bounds(w / 2 - 100, top, 200, 20).build();
         join.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(name + "（" + address + "）に入る")));
+        // 参加ボタンをいちばん上に、残ったボタンをその下に詰めて並べる
+        int y = top + 24;
+        for (AbstractWidget wd : column) {
+            if (!wd.visible) continue;
+            wd.setY(y);
+            y += 24;
+        }
         event.addListener(join);
+    }
+
+    private static String key(AbstractWidget wd) {
+        return wd.getMessage().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t ? t.getKey() : "";
     }
 
     private static void connect(TitleScreen screen, String name, String address) {

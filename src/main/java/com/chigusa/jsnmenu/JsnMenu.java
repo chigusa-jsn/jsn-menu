@@ -16,7 +16,7 @@ public final class JsnMenu {
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.ConfigValue<String> ADDRESS, NAME, BUTTON;
-    public static final ModConfigSpec.BooleanValue ADD_TO_LIST;
+    public static final ModConfigSpec.BooleanValue ADD_TO_LIST, HIDE_SINGLE, HIDE_MULTI, HIDE_REALMS, HIDE_MODS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -28,6 +28,10 @@ public final class JsnMenu {
                 .define("buttonText", "サーバーに参加");
         ADD_TO_LIST = b.comment("マルチプレイのサーバー一覧にも自動で入れる")
                 .define("addToServerList", true);
+        HIDE_SINGLE = b.comment("「シングルプレイ」ボタンを隠す").define("hideSingleplayer", true);
+        HIDE_MULTI = b.comment("「マルチプレイ」ボタンを隠す").define("hideMultiplayer", true);
+        HIDE_REALMS = b.comment("「Minecraft Realms」ボタンを隠す").define("hideRealms", true);
+        HIDE_MODS = b.comment("「Mod」ボタンを隠す").define("hideMods", false);
         SPEC = b.build();
     }
 
